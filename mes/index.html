@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030610">
+  <title>Flores para ti</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="night">
+    <div class="sky" aria-hidden="true"></div>
+    <section class="welcome" id="welcome">
+      <h1 aria-label="¡Hola!"><span>¡</span><span>H</span><span>o</span><span>l</span><span>a</span><span>!</span></h1>
+      <p>Este detalle es para ti</p>
+      <button id="start">Ver mis flores <span aria-hidden="true">→</span></button>
+    </section>
+    <section class="scene" id="scene" aria-label="Jardín nocturno" hidden>
+      <div class="message">
+        <h2>Un jardín para ti</h2>
+        <p><span aria-hidden="true">✧</span> Feliz mes de relación <span aria-hidden="true">✧</span></p>
+      </div>
+      <div class="garden-art" role="img" aria-label="Flores que brotan en un jardín nocturno">
+        <svg id="bouquet" viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+      </div>
+      <button class="letter-button" id="openLetter"><span aria-hidden="true">✉</span> Abrir la carta</button>
+      <button class="music-toggle" id="musicToggle" aria-pressed="false">♫ Música apagada</button>
+      <button class="replay" id="replay" aria-label="Volver a ver la animación" title="Volver a ver la animación">↻</button>
+    </section>
+  </main>
+  <dialog id="letterDialog" aria-labelledby="letterTitle">
+    <div class="letter-card">
+      <button class="close" id="closeLetter" aria-label="Cerrar carta">×</button>
+      <img class="kitty-sticker kitty-top" src="kitty-heart.png" alt="Hello Kitty abrazando un corazón">
+      <div class="letter-kicker">UNA CARTA PARA TI</div>
+      <h2 id="letterTitle">Mi niña hermosa: ❤️</h2>
+      <div class="letter-line"></div>
+      <div class="letter-text">
+        <p>Hoy quiero regalarte estas flores, un pequeño detalle que nace de todo el amor que siento por ti. Quiero entregártelas porque hoy cumplimos nuestro primer mes de relación, un mes que, aunque quizás no ha sido perfecto, significa muchísimo para mí.</p>
+        <p>Me gustaría que este fuera apenas el primero de muchos meses juntos, que podamos seguir compartiendo momentos, creando recuerdos y aprendiendo el uno del otro. Sé que en este momento estamos pasando por una situación difícil, pero de corazón deseo que podamos superar este mal momento, dejar atrás las dificultades y seguir construyendo algo bonito juntos.</p>
+        <p>Quiero que nunca olvides lo mucho que te amo, lo importante que eres para mí y lo feliz que me hace tenerte en mi vida. No quiero que un momento difícil haga que olvidemos todo lo bonito que hemos vivido y todo lo que todavía nos falta por vivir.</p>
+        <p>No sé qué nos tenga preparado el futuro, pero sí sé que quiero seguir eligiéndote, cuidando lo nuestro y haciendo todo lo que esté a mi alcance para que estemos bien. Mi cariño por ti es sincero y quiero demostrártelo no solamente con palabras, sino también con hechos.</p>
+        <p>Espero que estas florecitas te recuerden lo especial que eres para mí y que, detrás de este pequeño detalle, hay un corazón que te quiere muchísimo.</p>
+        <p><strong>Feliz primer mes, mi amor. Que sea el primero de muchísimos más.</strong></p>
+        <p class="letter-signoff">Te amo muchoooooooooooooooo. ❤️🌷</p>
+      </div>
+      <img class="kitty-sticker kitty-bottom" src="kitty-love-original.jpg" alt="Hello Kitty con la palabra LOVE">
+    </div>
+  </dialog>
+  <script src="garden.js"></script>
+</body>
+</html>

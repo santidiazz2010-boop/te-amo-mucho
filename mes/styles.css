@@ -1,0 +1,58 @@
+:root{color-scheme:dark;--glow:#ffe192;--pink:#f1a6ce;--night:#030610}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--night);color:#fff3d6;font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid #ffd675;outline-offset:4px}
+.night{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#193331 0%,#0b1825 27%,#040a15 58%,#02040c 100%)}
+.night:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 72%,#d9a83a14,transparent 40%)}
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff2ce;box-shadow:0 0 7px 1px #ffe19a70;animation:twinkle var(--speed) ease-in-out var(--delay) infinite alternate}
+@keyframes twinkle{from{opacity:.16}to{opacity:.85}}
+.welcome,.scene{position:absolute;inset:0}
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.welcome h1{font-size:clamp(76px,15vw,180px);line-height:1;margin:0;font-weight:800;letter-spacing:-.055em}
+.welcome h1 span{display:inline-block;color:#ffe4a0;text-shadow:0 0 15px #ffbb46,0 0 45px #ec9d41,0 0 90px #b46d36;animation:letterGlow 3s ease-in-out infinite alternate;animation-delay:calc(var(--n,0)*.16s)}
+.welcome h1 span:nth-child(2){--n:1}.welcome h1 span:nth-child(3){--n:2}.welcome h1 span:nth-child(4){--n:3}.welcome h1 span:nth-child(5){--n:4}.welcome h1 span:nth-child(6){--n:5}
+.welcome p{font-size:clamp(14px,2.5vw,22px);letter-spacing:.22em;text-transform:uppercase;color:#e0cfaa;margin:25px 0 32px}
+@keyframes letterGlow{from{opacity:.7}to{opacity:1;filter:brightness(1.2)}}
+#start,.letter-button{border:1px solid #eac36e;background:#f3c96d;color:#281a10;border-radius:30px;padding:14px 25px;font-weight:700;box-shadow:0 0 22px #eab95250;transition:transform .2s,box-shadow .2s}
+#start:hover,.letter-button:hover{transform:translateY(-2px);box-shadow:0 0 32px #eab95280}
+#start span{margin-left:10px}
+.message{position:absolute;z-index:2;top:clamp(22px,5vh,65px);left:20px;right:20px;text-align:center;animation:fadeIn 1.5s both;pointer-events:none}
+.message h2{font-family:Georgia,serif;font-size:clamp(34px,5.4vw,76px);font-weight:400;font-style:italic;line-height:1.08;letter-spacing:-.035em;color:#ffe3a0;text-shadow:0 0 24px #c98a3880;margin:0}
+.message p{margin:10px 0 0;font-family:Georgia,serif;font-size:clamp(16px,2vw,27px);letter-spacing:.07em;color:#f3b9d1;text-shadow:0 0 15px #c9719b66}
+.message p span{display:inline-block;margin:0 .3em;color:#e8c17a;font-size:.8em}
+.garden-art{position:absolute;bottom:0;left:0;width:100%;height:78%;display:flex;justify-content:center;align-items:flex-end}
+#bouquet{width:min(100%,1100px);height:100%;overflow:visible;filter:drop-shadow(0 0 9px #dcad4228)}
+.plant{transform-box:view-box;transform-origin:50% 100%;animation:grow 1.7s cubic-bezier(.18,.7,.25,1) var(--delay) both}
+.sway{transform-box:view-box;transform-origin:50% 100%;animation:sway 5s ease-in-out var(--delay) infinite alternate}
+.bloom{transform-box:fill-box;transform-origin:center;animation:bloom 1.1s ease-out calc(var(--delay) + .65s) both}
+@keyframes grow{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+@keyframes bloom{from{transform:scale(.05);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.letter-button{position:absolute;z-index:3;bottom:clamp(18px,4vh,48px);left:50%;transform:translateX(-50%);white-space:nowrap;animation:appear 2.8s both}
+.letter-button:hover{transform:translateX(-50%) translateY(-2px)}
+.letter-button span{margin-right:7px}
+@keyframes appear{0%,70%{opacity:0}100%{opacity:1}}
+.replay{position:absolute;right:20px;top:20px;z-index:3;width:38px;height:38px;border:1px solid #e6bf6455;border-radius:50%;background:#101a23aa;color:#e9cc87;font-size:23px}
+.music-toggle{position:absolute;left:20px;top:20px;z-index:3;border:1px solid #e6bf6455;border-radius:24px;background:#101a23cc;color:#e9cc87;padding:9px 13px;font-size:12px}
+.music-toggle[aria-pressed="true"]{border-color:#e6bf64aa;box-shadow:0 0 14px #e6bf6433}
+dialog{border:0;padding:0;background:transparent;color:#443626;max-width:min(520px,calc(100vw - 32px));width:100%;max-height:90svh;overflow:auto}
+dialog::backdrop{background:#020611d9;backdrop-filter:blur(6px)}
+.letter-card{position:relative;background:#f5e8cb;border:1px solid #d6bd86;border-radius:5px;padding:92px clamp(24px,5vw,52px) 192px;box-shadow:0 20px 70px #0005}
+.letter-card:before{content:"";position:absolute;inset:9px;border:1px solid #b499654d;pointer-events:none}
+.close{position:absolute;left:17px;top:14px;z-index:1;border:0;background:transparent;color:#715d43;font-size:29px;line-height:1}
+.kitty-sticker{position:absolute;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 3px #8b5f4925)}
+.kitty-top{width:77px;height:92px;top:8px;right:18px;transform:rotate(5deg)}
+.kitty-bottom{width:160px;height:auto;bottom:16px;left:50%;transform:translateX(-50%);border-radius:12px}
+.letter-kicker{color:#8a6542;margin-top:0;font-size:10px;font-weight:700;letter-spacing:2px}
+.letter-card h2{font:500 clamp(30px,5vw,44px)/1.05 Georgia,serif;margin:12px 0}
+.letter-line{width:52px;height:1px;background:#ad8d59;margin:18px 0}
+.letter-text{overflow-wrap:anywhere;font:17px/1.65 Georgia,serif}
+.letter-text p{margin:0 0 1em}
+.letter-text strong{color:#84505b}
+.letter-signoff{font-style:italic;color:#9a5265;font-size:21px;margin-bottom:0!important}
+@media(max-width:600px){.message{top:10vh;left:28px;right:28px}.garden-art{height:70%}.replay{top:12px;right:12px;width:32px;height:32px}.music-toggle{top:12px;left:12px;padding:7px 10px}.letter-button{padding:12px 21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
